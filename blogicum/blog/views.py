@@ -43,16 +43,17 @@ posts = [
                 укутывал их, чтобы не испортились от дождя.''',
     },
 ]
+posts_by_id = {post['id']: post for post in posts}
 
 
 def index(request):
     return render(request, 'blog/index.html', {'posts': posts[::-1]})
 
 
-def post_detail(request, id):
-    post = next((post for post in posts if post['id'] == id), None)
+def post_detail(request, post_id):
+    post = posts_by_id.get(post_id)
     if post is None:
-        raise Http404
+        raise Http404(f'Публикация с id {post_id} не найдена')
     return render(request, 'blog/detail.html', {'post': post})
 
 
