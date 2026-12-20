@@ -1,7 +1,16 @@
 # Блогикум. Часть 1
 
-Стартовые файлы задания: вёрстка в `html/`, автотесты и зависимости. Django-проект `blogicum/` нужно создать самостоятельно.
+Django-проект расположен в директории `blogicum/`. В нём настроены приложения `blog` и `pages`, маршруты, представления, шаблоны и статические файлы.
 
-Используйте Python 3.12 и зависимости из `requirements.txt` (Django 5.1.1). Виртуальное окружение создавайте командой `python3.12 -m venv venv` на macOS/Linux или `py -3.12 -m venv venv` на Windows.
+Для запуска установите зависимости из `requirements.txt`, затем выполните из корня репозитория:
 
-После активации окружения проверьте `python --version` и выполните `python -m pip install -r requirements.txt`. Команда `python -m pytest` проверяет готовое решение первой части; до выполнения задания тесты не проходят.
+```bash
+python -m pip install -r requirements.txt
+python blogicum/manage.py runserver
+```
+
+Для проверки решения запустите тесты:
+
+```bash
+python -m pytest
+```
